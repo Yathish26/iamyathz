@@ -1,6 +1,7 @@
 import { profile, emails, phone, socials, services, skills, projects, faqs } from '@/master.js'
 import Link from 'next/link'
 import { Icon } from '@/icons.jsx'
+import { VERSION } from '@/version.js'
 
 // Links to the service's page when it has one, otherwise a plain card
 const ServiceCard = ({ page, ...props }) =>
@@ -278,6 +279,8 @@ function Home() {
               {profile.location}
             </p>
           )}
+
+          <p className="mt-2 font-mono text-xs text-zinc-600">v{VERSION}</p>
 
           <div className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-3">
             {socials.map((l) => (
