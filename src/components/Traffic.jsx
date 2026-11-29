@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useRef, useState } from 'react'
 
 // Road geometry depends on the lane mode (see setLaneMode), so these are `let`.
@@ -1544,7 +1546,9 @@ function Traffic() {
   }
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-zinc-950 text-zinc-100 antialiased">
+    // h-dvh: fills the visible area on mobile even while the browser's address bar is shown.
+    // touch-manipulation stops double-tap zoom on the buttons; overscroll-none stops pull-to-refresh.
+    <div className="relative h-dvh w-screen touch-manipulation overflow-hidden overscroll-none bg-zinc-950 text-zinc-100 antialiased">
       <canvas
         ref={canvasRef}
         className={`absolute inset-0 h-full w-full touch-none ${
@@ -1572,42 +1576,114 @@ function Traffic() {
         onContextMenu={(e) => e.preventDefault()} // right-drag pans
       />
 
-      <div className="pointer-events-none absolute left-4 top-4 select-none">
-        <h1 className="text-lg font-bold tracking-tight">Welcome to Traffic Simulator</h1>
-        {tool === 'road' ? (
-          <>
-            <p className="mt-1 text-sm text-zinc-400">
-              <span className="text-emerald-400">Drag</span> to build a road (hold{' '}
-              <span className="text-emerald-400">Shift</span> for straight) ·{' '}
-              <span className="text-emerald-400">Click</span> a road to spawn a vehicle
+      {/* Top bar: title + hints on the left, controls on the right. Stacks on narrow screens. */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-col gap-2 p-3 sm:p-4 lg:flex-row lg:items-start lg:justify-between lg:gap-6">
+        <div className="max-w-xl select-none">
+          <h1 className="text-base font-bold tracking-tight sm:text-lg">Welcome to Traffic Simulator</h1>
+          {/* Hints: mouse/keyboard wording by default, touch wording on touch screens */}
+          {tool === 'road' ? (
+            <>
+              <p className="mt-1 text-xs text-zinc-400 sm:text-sm">
+                <span className="text-emerald-400">Drag</span> to build a road
+                <span className="pointer-coarse:hidden">
+                  {' '}(hold <span className="text-emerald-400">Shift</span> for straight)
+                </span>{' '}
+                · <span className="pointer-coarse:hidden"><span className="text-emerald-400">Click</span></span>
+                <span className="hidden pointer-coarse:inline"><span className="text-emerald-400">Tap</span></span>{' '}
+                a road to spawn a vehicle
+              </p>
+              <p className="mt-1 hidden text-xs text-zinc-500 sm:block">
+                Start or end a road on another road to join them.{' '}
+                <span className="pointer-coarse:hidden">
+                  Scroll or pinch to zoom; hold Space, or right-drag, to move around.
+                </span>
+                <span className="hidden pointer-coarse:inline">
+                  Pinch to zoom; use Move to drag around.
+                </span>
+              </p>
+            </>
+          ) : tool === 'pan' ? (
+            <p className="mt-1 text-xs text-zinc-400 sm:text-sm">
+              <span className="text-emerald-400">Drag</span> to move around ·{' '}
+              <span className="pointer-coarse:hidden">
+                <span className="text-emerald-400">Scroll</span> or pinch
+              </span>
+              <span className="hidden pointer-coarse:inline">
+                <span className="text-emerald-400">Pinch</span>
+              </span>{' '}
+              to zoom
             </p>
-            <p className="mt-1 text-xs text-zinc-500">
-              Start or end a road on another road to join them. Scroll or pinch to zoom; hold
-              Space, or right-drag, to move around.
-            </p>
-          </>
-        ) : tool === 'pan' ? (
-          <p className="mt-1 text-sm text-zinc-400">
-            <span className="text-emerald-400">Drag</span> to move around ·{' '}
-            <span className="text-emerald-400">Scroll</span> or pinch to zoom
-          </p>
-        ) : (
-          <>
-            <p className="mt-1 text-sm text-zinc-400">
-              <span className="text-emerald-400">Click</span> a junction to place a traffic light ·
-              click a light to change its program
-            </p>
-            <p className="mt-1 text-xs text-zinc-500">
-              Each approach shows an arrow per direction. Lights are smart: they skip directions
-              nobody is waiting for and hold green while cars keep coming.
-            </p>
-          </>
-        )}
+          ) : (
+            <>
+              <p className="mt-1 text-xs text-zinc-400 sm:text-sm">
+                <span className="text-emerald-400">
+                  <span className="pointer-coarse:hidden">Click</span>
+                  <span className="hidden pointer-coarse:inline">Tap</span>
+                </span>{' '}
+                a junction to place a traffic light · tap a light to change its program
+              </p>
+              <p className="mt-1 hidden text-xs text-zinc-500 sm:block">
+                Each approach shows an arrow per direction. Lights are smart: they skip directions
+                nobody is waiting for and hold green while cars keep coming.
+              </p>
+            </>
+          )}
+        </div>
+
+        <div className="pointer-events-auto flex flex-wrap items-center gap-2 text-xs sm:gap-3 sm:text-sm lg:flex-nowrap lg:justify-end">
+          <button
+            role="switch"
+            aria-checked={multiLane}
+            onClick={toggleLanes}
+            title="Two lanes each way, so faster cars can overtake"
+            className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900/80 px-2.5 py-1.5 font-medium transition hover:border-emerald-400 sm:px-3"
+          >
+            <span
+              className={`relative h-4 w-7 rounded-full transition ${
+                multiLane ? 'bg-emerald-400' : 'bg-zinc-700'
+              }`}
+            >
+              <span
+                className={`absolute top-0.5 h-3 w-3 rounded-full bg-zinc-950 transition-all ${
+                  multiLane ? 'left-3.5' : 'left-0.5'
+                }`}
+              />
+            </span>
+            Multi-lane
+          </button>
+          <button
+            onClick={undo}
+            disabled={!counts.canUndo}
+            title="Undo (Ctrl+Z)"
+            className="rounded-lg border border-zinc-700 bg-zinc-900/80 px-2.5 py-1.5 font-medium transition hover:border-emerald-400 hover:text-emerald-400 disabled:pointer-events-none disabled:opacity-40 sm:px-3"
+          >
+            Undo
+          </button>
+          <button
+            onClick={redo}
+            disabled={!counts.canRedo}
+            title="Redo (Ctrl+Shift+Z / Ctrl+Y)"
+            className="rounded-lg border border-zinc-700 bg-zinc-900/80 px-2.5 py-1.5 font-medium transition hover:border-emerald-400 hover:text-emerald-400 disabled:pointer-events-none disabled:opacity-40 sm:px-3"
+          >
+            Redo
+          </button>
+          <button
+            onClick={clearAll}
+            className="rounded-lg border border-zinc-700 bg-zinc-900/80 px-2.5 py-1.5 font-medium transition hover:border-emerald-400 hover:text-emerald-400 sm:px-3"
+          >
+            Clear
+          </button>
+          {/* Counts go on their own line on small screens, first in the row on large ones */}
+          <span className="pointer-events-none w-full select-none font-mono text-[11px] text-zinc-500 sm:text-xs lg:order-first lg:w-auto">
+            {counts.roads} roads · {counts.junctions} junctions · {counts.lights} lights ·{' '}
+            {counts.cars} vehicles
+          </span>
+        </div>
       </div>
 
       {/* Selected traffic light: program picker */}
       {tool === 'light' && selected && (
-        <div className="absolute bottom-20 left-4 w-72 rounded-xl border border-zinc-800 bg-zinc-900/95 p-3 text-sm backdrop-blur">
+        <div className="absolute inset-x-3 bottom-[4.25rem] max-h-[55dvh] overflow-y-auto rounded-xl border border-zinc-800 bg-zinc-900/95 p-3 text-sm backdrop-blur sm:inset-x-auto sm:bottom-20 sm:left-4 sm:w-72">
           <div className="mb-2 flex items-center justify-between">
             <h2 className="font-semibold">Traffic light program</h2>
             <button
@@ -1651,16 +1727,17 @@ function Traffic() {
       )}
 
       {/* Tool picker */}
-      <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-1 rounded-xl border border-zinc-800 bg-zinc-900/90 p-1 text-sm backdrop-blur">
+      <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1 rounded-xl border border-zinc-800 bg-zinc-900/90 p-1 text-sm backdrop-blur sm:bottom-4">
         {[
-          { id: 'road', label: 'Road & vehicles' },
-          { id: 'light', label: 'Traffic light' },
-          { id: 'pan', label: 'Move' },
+          { id: 'road', label: 'Road & vehicles', short: 'Road' },
+          { id: 'light', label: 'Traffic light', short: 'Light' },
+          { id: 'pan', label: 'Move', short: 'Move' },
         ].map((t) => (
           <button
             key={t.id}
             onClick={() => setTool(t.id)}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 font-medium transition ${
+            aria-label={t.label}
+            className={`inline-flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 font-medium transition sm:px-4 ${
               tool === t.id
                 ? 'bg-emerald-400 text-zinc-950'
                 : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100'
@@ -1679,13 +1756,14 @@ function Traffic() {
             ) : (
               <span className="h-1 w-4 rounded-full bg-current" />
             )}
-            {t.label}
+            <span className="sm:hidden">{t.short}</span>
+            <span className="hidden sm:inline">{t.label}</span>
           </button>
         ))}
       </div>
 
-      {/* Zoom controls */}
-      <div className="absolute bottom-4 right-4 flex items-center gap-1 rounded-xl border border-zinc-800 bg-zinc-900/90 p-1 text-sm backdrop-blur">
+      {/* Zoom controls: a vertical strip on the right edge on small screens, bottom-right otherwise */}
+      <div className="absolute right-3 top-1/2 flex -translate-y-1/2 flex-col-reverse items-center gap-1 rounded-xl border border-zinc-800 bg-zinc-900/90 p-1 text-sm backdrop-blur md:bottom-4 md:right-4 md:top-auto md:translate-y-0 md:flex-row">
         <button
           onClick={() => zoomCenter(1 / 1.25)}
           title="Zoom out"
@@ -1706,55 +1784,6 @@ function Traffic() {
           className="h-8 w-8 rounded-lg font-medium text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100"
         >
           +
-        </button>
-      </div>
-
-      <div className="absolute right-4 top-4 flex items-center gap-3 text-sm">
-        <button
-          role="switch"
-          aria-checked={multiLane}
-          onClick={toggleLanes}
-          title="Two lanes each way, so faster cars can overtake"
-          className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900/80 px-3 py-1.5 font-medium transition hover:border-emerald-400"
-        >
-          <span
-            className={`relative h-4 w-7 rounded-full transition ${
-              multiLane ? 'bg-emerald-400' : 'bg-zinc-700'
-            }`}
-          >
-            <span
-              className={`absolute top-0.5 h-3 w-3 rounded-full bg-zinc-950 transition-all ${
-                multiLane ? 'left-3.5' : 'left-0.5'
-              }`}
-            />
-          </span>
-          Multi-lane
-        </button>
-        <span className="font-mono text-xs text-zinc-500">
-          {counts.roads} roads · {counts.junctions} junctions · {counts.lights} lights ·{' '}
-          {counts.cars} vehicles
-        </span>
-        <button
-          onClick={undo}
-          disabled={!counts.canUndo}
-          title="Undo (Ctrl+Z)"
-          className="rounded-lg border border-zinc-700 bg-zinc-900/80 px-3 py-1.5 font-medium transition hover:border-emerald-400 hover:text-emerald-400 disabled:pointer-events-none disabled:opacity-40"
-        >
-          Undo
-        </button>
-        <button
-          onClick={redo}
-          disabled={!counts.canRedo}
-          title="Redo (Ctrl+Shift+Z / Ctrl+Y)"
-          className="rounded-lg border border-zinc-700 bg-zinc-900/80 px-3 py-1.5 font-medium transition hover:border-emerald-400 hover:text-emerald-400 disabled:pointer-events-none disabled:opacity-40"
-        >
-          Redo
-        </button>
-        <button
-          onClick={clearAll}
-          className="rounded-lg border border-zinc-700 bg-zinc-900/80 px-3 py-1.5 font-medium transition hover:border-emerald-400 hover:text-emerald-400"
-        >
-          Clear
         </button>
       </div>
     </div>

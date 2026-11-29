@@ -116,6 +116,7 @@ const stroked = {
       <path d="M7 17 17 7" />
     </>
   ),
+  check: <path d="M20 6 9 17l-5-5" />,
 }
 
 export function Icon({ name, className = 'h-5 w-5' }) {

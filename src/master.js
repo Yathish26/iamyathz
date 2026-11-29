@@ -24,7 +24,7 @@ export const emails = {
   alternates: ['yathishkumar026@gmail.com', 'iamyathz@icloud.com'],
 }
 
-// FAQ section — if you change these, also update the matching FAQPage block in index.html
+// FAQ section — the FAQPage structured data in src/seo.jsx is built from this list automatically
 export const faqs = [
   {
     q: 'Are you a developer based in Mangalore?',

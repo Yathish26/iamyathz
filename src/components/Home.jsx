@@ -1,7 +1,12 @@
-import { profile, emails, phone, socials, services, skills, projects, faqs } from '../master.js'
-import { Icon } from '../icons.jsx'
+import { profile, emails, phone, socials, services, skills, projects, faqs } from '@/master.js'
+import Link from 'next/link'
+import { Icon } from '@/icons.jsx'
 
-const cleanUrl = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+// Links to the service's page when it has one, otherwise a plain card
+const ServiceCard = ({ page, ...props }) =>
+  page ? <Link href={`/services/${page}/`} {...props} /> : <div {...props} />
+
+const cleanUrl =(url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
 
 function Home() {
   return (
@@ -87,9 +92,9 @@ function Home() {
           <p className="mb-6 mt-2 text-sm text-zinc-400">{profile.servicesIntro}</p>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => (
-              <a
+              <ServiceCard
                 key={s.title}
-                href={s.page ? `/services/${s.page}/` : undefined}
+                page={s.page}
                 className="block rounded-lg border border-zinc-800 bg-zinc-900/50 px-4 py-3 transition hover:border-emerald-400/50"
               >
                 <div className="flex items-center gap-2.5">
@@ -99,16 +104,16 @@ function Home() {
                   <h4 className="text-sm font-semibold">{s.title}</h4>
                 </div>
                 <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">{s.description}</p>
-              </a>
+              </ServiceCard>
             ))}
           </div>
-          <a
+          <Link
             href="/services/"
             className="mt-4 inline-flex items-center gap-1.5 text-sm text-emerald-400 hover:text-emerald-300"
           >
             All services in Mangalore &amp; India
             <Icon name="arrow-up-right" className="h-4 w-4" />
-          </a>
+          </Link>
         </section>
 
         {/* About */}
