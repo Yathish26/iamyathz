@@ -3,6 +3,8 @@
 //  The page (App.jsx) reads all its content from this file.
 // ============================================================
 
+import { eraseMeta } from './eraseMeta.js'
+
 export const profile = {
   name: 'Yathish Acharya',
   location: 'Mangalore (Mangaluru) & Bengaluru, Karnataka, India', // '' to hide
@@ -40,7 +42,7 @@ export const faqs = [
   },
   {
     q: 'What have you built?',
-    a: 'Grojet, a delivery platform with customer, merchant and rider apps on Android and iOS, plus Seva Mein, Hirearrive and Cuisineberg.',
+    a: 'Grojet, a delivery platform with customer, merchant and rider apps on Android and iOS, plus Seva Mein, Hirearrive, Cuisineberg and Erase Meta, an iPhone app that removes hidden metadata from photos.',
   },
   {
     q: 'How can I hire you?',
@@ -143,6 +145,7 @@ export const skills = [
 //  - links: extra buttons (app stores, etc.)
 //  - note:  small extra line of info
 //  - icon:  app icon image (put it in public/projects/)
+//  - page:  this site's own page for the project (title links there, plus a "Details" button)
 export const projects = [
   {
     title: 'Grojet',
@@ -156,6 +159,20 @@ export const projects = [
       { label: 'Website', href: 'https://grojetdelivery.com' },
       { label: 'App Store', href: 'https://apps.apple.com/in/app/grojet-delivery/id6755365568' },
       { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.grojet.app' },
+    ],
+  },
+  {
+    title: 'Erase Meta',
+    description:
+      'An iPhone app that removes hidden metadata from photos — location, camera details, date and software — and gives you a clean copy. Everything runs on the device; nothing is uploaded.',
+    tags: ['iOS', 'React Native', 'Expo', 'Privacy'],
+    icon: eraseMeta.icon,
+    page: eraseMeta.path,
+    // The App Store button appears once appStore is set in src/eraseMeta.js
+    links: [
+      ...(eraseMeta.appStore ? [{ label: 'App Store', href: eraseMeta.appStore }] : []),
+      { label: 'Support', href: eraseMeta.supportPath },
+      { label: 'Privacy', href: eraseMeta.privacyPath },
     ],
   },
   {

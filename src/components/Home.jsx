@@ -162,7 +162,12 @@ function Home() {
                 )}
                 <div className="flex items-baseline justify-between gap-4">
                   <h4 className="text-lg font-semibold">
-                    {p.link ? (
+                    {p.page ? (
+                      <Link href={p.page} className="inline-flex items-center gap-1.5 hover:text-emerald-400">
+                        {p.title}
+                        <Icon name="arrow-up-right" className="h-4 w-4" />
+                      </Link>
+                    ) : p.link ? (
                       <a
                         href={p.link}
                         target="_blank"
@@ -185,20 +190,32 @@ function Home() {
                 {p.link && <p className="mt-1 font-mono text-xs text-zinc-500">{cleanUrl(p.link)}</p>}
                 <p className="mt-3 text-sm leading-relaxed text-zinc-400">{p.description}</p>
 
-                {p.links && (
+                {(p.page || p.links) && (
                   <div className="mt-5 flex flex-wrap gap-2">
-                    {p.links.map((l) => (
-                      <a
-                        key={l.label}
-                        href={l.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-emerald-400 hover:text-emerald-400"
+                    {p.page && (
+                      <Link
+                        href={p.page}
+                        className="inline-flex items-center gap-1 rounded-lg bg-emerald-400 px-3 py-1.5 text-xs font-medium text-zinc-950 transition hover:bg-emerald-300"
                       >
-                        {l.label}
+                        Details
                         <Icon name="arrow-up-right" className="h-3 w-3" />
-                      </a>
-                    ))}
+                      </Link>
+                    )}
+                    {p.links?.map((l) => {
+                      const internal = l.href.startsWith('/')
+                      const Tag = internal ? Link : 'a'
+                      return (
+                        <Tag
+                          key={l.label}
+                          href={l.href}
+                          {...(!internal && { target: '_blank', rel: 'noreferrer' })}
+                          className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-emerald-400 hover:text-emerald-400"
+                        >
+                          {l.label}
+                          <Icon name="arrow-up-right" className="h-3 w-3" />
+                        </Tag>
+                      )
+                    })}
                   </div>
                 )}
 

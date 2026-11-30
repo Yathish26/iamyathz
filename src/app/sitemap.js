@@ -1,5 +1,6 @@
 import { servicePages } from '@/servicePages.js'
 import { SITE } from '@/seo.jsx'
+import { eraseMeta } from '@/eraseMeta.js'
 
 // Served at /sitemap.xml, generated at build time
 export default function sitemap() {
@@ -9,6 +10,9 @@ export default function sitemap() {
     entry('/', 1.0),
     entry('/services/', 0.9),
     ...servicePages.map((p) => entry(`/services/${p.slug}/`, 0.9)),
+    entry(eraseMeta.path, 0.8),
+    entry(eraseMeta.supportPath, 0.5),
+    entry(eraseMeta.privacyPath, 0.3),
     entry('/Yathish_CV.pdf', 0.5),
   ]
 }
