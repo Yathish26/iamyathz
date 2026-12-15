@@ -42,7 +42,7 @@ export const faqs = [
   },
   {
     q: 'What have you built?',
-    a: 'Grojet, a delivery platform with customer, merchant and rider apps on Android and iOS, plus Seva Mein, Hirearrive, Cuisineberg and Erase Meta, an iPhone app that removes hidden metadata from photos.',
+    a: 'Grojet, a delivery platform with customer, merchant and rider apps on Android and iOS, plus Seva Mein, Hirearrive, Cuisineberg, Erase Meta, an iPhone app that removes hidden metadata from photos, and Teleque, an app that schedules and auto-publishes posts to Telegram channels.',
   },
   {
     q: 'How can I hire you?',
@@ -174,6 +174,14 @@ export const projects = [
       { label: 'Support', href: eraseMeta.supportPath },
       { label: 'Privacy', href: eraseMeta.privacyPath },
     ],
+  },
+  {
+    title: 'Teleque',
+    description:
+      'Schedule and auto-publish posts to your Telegram channels. Connect your own bot and channel, send or forward posts in bulk, and TeleQueue publishes them one at a time at the interval you pick — from instant to once every few days.',
+    tags: ['iOS', 'Android', 'React Native', 'Expo', 'Telegram'],
+    link: 'https://hirearrive.in/telegram-bots',
+    icon: '/projects/teleque.png',
   },
   {
     title: 'Grojet Merchants',
