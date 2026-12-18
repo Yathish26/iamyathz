@@ -186,9 +186,25 @@ function Home() {
                       featured
                     </span>
                   )}
+                  {p.highlight?.badge && (
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3 py-1 font-mono text-xs text-emerald-400">
+                      <Icon name="bot" className="h-3.5 w-3.5" />
+                      {p.highlight.badge}
+                    </span>
+                  )}
                 </div>
                 {p.link && <p className="mt-1 font-mono text-xs text-zinc-500">{cleanUrl(p.link)}</p>}
                 <p className="mt-3 text-sm leading-relaxed text-zinc-400">{p.description}</p>
+
+                {p.highlight && (
+                  <div className="mt-4 flex gap-3 rounded-lg border border-emerald-400/30 bg-emerald-400/5 p-4">
+                    <Icon name="bot" className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+                    <div>
+                      <p className="text-sm font-semibold text-emerald-400">{p.highlight.title}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-zinc-400">{p.highlight.text}</p>
+                    </div>
+                  </div>
+                )}
 
                 {(p.page || p.links) && (
                   <div className="mt-5 flex flex-wrap gap-2">
@@ -200,6 +216,17 @@ function Home() {
                         Details
                         <Icon name="arrow-up-right" className="h-3 w-3" />
                       </Link>
+                    )}
+                    {p.page && p.link && !p.links?.some((l) => l.href === p.link) && (
+                      <a
+                        href={p.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-emerald-400 hover:text-emerald-400"
+                      >
+                        Website
+                        <Icon name="arrow-up-right" className="h-3 w-3" />
+                      </a>
                     )}
                     {p.links?.map((l) => {
                       const internal = l.href.startsWith('/')

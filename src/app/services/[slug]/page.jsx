@@ -143,7 +143,12 @@ export default async function ServicePage({ params }) {
                 {r.icon && <img src={r.icon} alt={`${r.title} icon`} className="h-12 w-12 shrink-0 rounded-xl" loading="lazy" />}
                 <div>
                   <h3 className="font-semibold">
-                    {r.link ? (
+                    {r.page ? (
+                      <Link href={r.page} className="inline-flex items-center gap-1 hover:text-emerald-400">
+                        {r.title}
+                        <Icon name="arrow-up-right" className="h-4 w-4" />
+                      </Link>
+                    ) : r.link ? (
                       <a href={r.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-emerald-400">
                         {r.title}
                         <Icon name="arrow-up-right" className="h-4 w-4" />

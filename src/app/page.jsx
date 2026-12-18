@@ -1,5 +1,8 @@
 import Home from '@/components/Home.jsx'
 import { JsonLd, homeJsonLd, pageMeta } from '@/seo.jsx'
+import { projects } from '@/master.js'
+
+const projectKeywords = projects.map((p) => p.title)
 
 export const metadata = {
   ...pageMeta({
@@ -28,7 +31,7 @@ export const metadata = {
     'top developers in Karnataka', 'developer in Karnataka', 'web developer Karnataka', 'app developer Karnataka',
     'developer in Bengaluru', 'developer in Bangalore', 'web developer Bengaluru', 'app developer Bengaluru',
     'top developers in India', 'full stack developer India', 'freelance developer India', 'hire developer India',
-    'Grojet', 'Seva Mein', 'Hirearrive', 'Cuisineberg',
+    ...projectKeywords,
   ],
 }
 

@@ -9,7 +9,7 @@ export const eraseMeta = {
   version: '1.0.0',
   bundleId: 'com.yathz.erasemeta',
   // Paste the App Store link here once it's live — '' shows "Coming soon"
-  appStore: '',
+  appStore: 'https://apps.apple.com/us/app/erase-meta/id6840949237',
   path: '/projects/erase-meta/',
   supportPath: '/projects/erase-meta/support/',
   privacyPath: '/projects/erase-meta/privacy/',

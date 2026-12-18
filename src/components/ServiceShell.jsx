@@ -1,6 +1,6 @@
 // Shared header, contact block and footer for the /services pages.
 import Link from 'next/link'
-import { profile, emails, phone, socials } from '@/master.js'
+import { profile, emails, phone, socials, projects } from '@/master.js'
 import { servicePages } from '@/servicePages.js'
 import { tel } from '@/seo.jsx'
 import { Icon } from '@/icons.jsx'
@@ -23,7 +23,7 @@ export function ServiceShell({ children }) {
           </Link>
           <div className="flex gap-6 text-sm text-zinc-400">
             <Link href="/services/" className="hover:text-zinc-100">Services</Link>
-            <Link href="/#projects" className="hover:text-zinc-100">Projects</Link>
+            <Link href="/projects/" className="hover:text-zinc-100">Projects</Link>
             <a href="#contact" className="hover:text-zinc-100">Contact</a>
           </div>
         </nav>
@@ -39,7 +39,17 @@ export function ServiceShell({ children }) {
               </li>
             ))}
           </ul>
-          <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
+          <p className="mb-3 mt-6 font-medium text-zinc-400">Projects</p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            {projects
+              .filter((p) => p.page)
+              .map((p) => (
+                <li key={p.title}>
+                  <Link href={p.page} className="hover:text-emerald-400">{p.title}</Link>
+                </li>
+              ))}
+          </ul>
+          <p className="mt-6 flex flex-wrap gap-x-4 gap-y-1">
             <Link href="/" className="hover:text-emerald-400">{profile.name}</Link>
             {socials.map((s) => (
               <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="hover:text-emerald-400">

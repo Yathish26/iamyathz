@@ -42,7 +42,7 @@ export const faqs = [
   },
   {
     q: 'What have you built?',
-    a: 'Grojet, a delivery platform with customer, merchant and rider apps on Android and iOS, plus Seva Mein, Hirearrive, Cuisineberg, Erase Meta, an iPhone app that removes hidden metadata from photos, and Teleque, an app that schedules and auto-publishes posts to Telegram channels.',
+    a: 'Grojet, a delivery platform with customer, merchant and rider apps on Android and iOS, plus Seva Mein, Hirearrive, Cuisineberg, Erase Meta, an iPhone app that removes hidden metadata from photos, Teleque, an app that schedules and auto-publishes posts to Telegram channels, and ALEOS, a local rewards network where shoppers earn points at partner stores.',
   },
   {
     q: 'How can I hire you?',
@@ -145,7 +145,9 @@ export const skills = [
 //  - links: extra buttons (app stores, etc.)
 //  - note:  small extra line of info
 //  - icon:  app icon image (put it in public/projects/)
-//  - page:  this site's own page for the project (title links there, plus a "Details" button)
+//  - page:  this site's own page for the project (title links there, plus a "Details" button).
+//           Pages at /projects/<slug>/ get their content from src/projectPages.js
+//  - highlight: { badge, title, text } — a badge next to the title plus a highlighted box on the card
 export const projects = [
   {
     title: 'Grojet',
@@ -154,6 +156,7 @@ export const projects = [
     tags: ['Web', 'iOS', 'Android', 'React Native'],
     link: 'https://grojetdelivery.com',
     icon: '/projects/grojet.png',
+    page: '/projects/grojet/',
     featured: true,
     links: [
       { label: 'Website', href: 'https://grojetdelivery.com' },
@@ -182,12 +185,24 @@ export const projects = [
     tags: ['iOS', 'Android', 'React Native', 'Expo', 'Telegram'],
     link: 'https://hirearrive.in/telegram-bots',
     icon: '/projects/teleque.png',
+    page: '/projects/teleque/',
+    links: [{ label: 'App Store', href: 'https://apps.apple.com/us/app/teleque/id6830064312' }],
+  },
+  {
+    title: 'ALEOS',
+    description:
+      "India's local rewards network. Members earn reward points every time they shop at partner cafes, salons, grocery and retail stores nearby, and local businesses grow with loyal customers.",
+    tags: ['Web', 'Rewards', 'Local Business'],
+    link: 'https://www.aleos.co.in/',
+    icon: '/projects/aleos.png',
+    page: '/projects/aleos/',
   },
   {
     title: 'Grojet Merchants',
     description: 'The app for stores and merchants on Grojet to manage their orders and deliveries.',
     tags: ['iOS', 'Android', 'React Native'],
     icon: '/projects/grojet-merchants.png',
+    page: '/projects/grojet-merchants/',
     links: [
       { label: 'App Store', href: 'https://apps.apple.com/us/app/grojet-merchants/id6753089039' },
       { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.grojet.merchant' },
@@ -198,6 +213,7 @@ export const projects = [
     description: 'A native rider app that Grojet delivery partners use to pick up and deliver parcels.',
     tags: ['Android', 'Native'],
     icon: '/projects/grojet-go.png',
+    page: '/projects/grojet-go/',
     note: 'Private APK — not listed on the app stores.',
   },
   {
@@ -207,14 +223,21 @@ export const projects = [
     tags: ['Web', 'Marketplace', 'Local Jobs'],
     link: 'https://www.sevamein.com/',
     icon: '/projects/sevamein.png',
+    page: '/projects/seva-mein/',
   },
   {
     title: 'Hirearrive',
     description:
       'A job site connecting job seekers with employers. Search jobs, build your profile and resume, and hire talent across industries.',
-    tags: ['Web', 'Job Portal'],
+    tags: ['Web', 'Job Portal', 'MCP'],
     link: 'https://hirearrive.in/',
     icon: '/projects/hirearrive.svg',
+    page: '/projects/hirearrive/',
+    highlight: {
+      badge: 'MCP',
+      title: 'MCP server for AI assistants',
+      text: 'Claude and other AI assistants can connect to Hirearrive to search jobs, apply, post jobs and manage applicants.',
+    },
   },
   {
     title: 'Cuisineberg',
@@ -223,5 +246,6 @@ export const projects = [
     tags: ['Web', 'Restaurant SaaS'],
     link: 'https://cuisineberg.com/',
     icon: '/projects/cuisineberg.png',
+    page: '/projects/cuisineberg/',
   },
 ]

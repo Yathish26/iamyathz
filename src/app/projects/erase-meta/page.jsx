@@ -35,7 +35,7 @@ const jsonld = {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-        { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE}/#projects` },
+        { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE}/projects/` },
         { '@type': 'ListItem', position: 3, name: eraseMeta.name, item: url },
       ],
     },
